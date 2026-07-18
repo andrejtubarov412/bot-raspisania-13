@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Настройки Telegram{% endblock %}
+{% block content %}
+<h1>⚙️ Настройки Telegram-уведомлений</h1>
+<form method="POST" action="{{ url_for('telegram_settings') }}">
+    <div class="section">
+        <h2>📝 Напоминание о пожеланиях</h2>
+        <div class="form-group">
+            <label for="wish_reminder_enabled">Включить:</label>
+            <input type="checkbox" id="wish_reminder_enabled" name="wish_reminder_enabled" value="1" {% if wish_reminder_enabled == '1' %}checked{% endif %}>
+        </div>
+        <div class="form-group">
+            <label for="wish_day">День недели:</label>
+            <select id="wish_day" name="wish_day">
+                {% for day in days %}
+                    <option value="{{ day }}" {% if wish_day == day %}selected{% endif %}>{{ day }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="wish_time">Время (ЧЧ:ММ):</label>
+            <input type="time" id="wish_time" name="wish_time" value="{{ wish_time }}">
+        </div>
+    </div>
+    <div class="section">
+        <h2>📢 Уведомления о публикации расписания</h2>
+        <div class="form-group">
+            <label for="schedule_reminder">Включить:</label>
+            <input type="checkbox" id="schedule_reminder" name="schedule_reminder" value="1" {% if schedule_reminder == '1' %}checked{% endif %}>
+        </div>
+    </div>
+    <div class="section">
+        <h2>🔔 Напоминание за день до смены</h2>
+        <div class="form-group">
+            <label for="daily_reminder">Включить:</label>
+            <input type="checkbox" id="daily_reminder" name="daily_reminder" value="1" {% if daily_reminder == '1' %}checked{% endif %}>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-success">Сохранить настройки</button>
+    <a href="{{ url_for('admin') }}" class="btn btn-secondary">Назад</a>
+</form>
+{% endblock %}

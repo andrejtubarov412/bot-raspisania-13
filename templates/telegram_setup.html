@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Привязка Telegram{% endblock %}
+{% block content %}
+<h1>📱 Привязка Telegram</h1>
+<p>Чтобы получать уведомления о расписании в Telegram, сделайте следующее:</p>
+<ol>
+    <li>Установите Telegram на телефон и зарегистрируйтесь.</li>
+    <li>Найдите бота по имени <strong>@ваш_бот</strong> (узнайте у администратора).</li>
+    <li>Отправьте боту команду <code>/start</code>.</li>
+    <li>Напишите боту: <code>/id</code> – он пришлёт ваш Telegram ID.</li>
+    <li>Скопируйте этот ID и вставьте в поле ниже.</li>
+</ol>
+
+<div class="section">
+    <h2>Введите ваш Telegram ID</h2>
+    <form method="POST" action="{{ url_for('telegram_setup') }}">
+        <div class="form-group">
+            <label for="telegram_id">Ваш Telegram ID:</label>
+            <input type="number" id="telegram_id" name="telegram_id" value="{{ telegram_id or '' }}" placeholder="123456789">
+        </div>
+        <button type="submit" class="btn btn-success">Сохранить</button>
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">Отмена</a>
+    </form>
+    {% if telegram_id %}
+        <p style="margin-top:10px;">✅ Текущий привязанный ID: <strong>{{ telegram_id }}</strong></p>
+        <form method="POST" action="{{ url_for('telegram_setup') }}">
+            <input type="hidden" name="telegram_id" value="">
+            <button type="submit" class="btn btn-danger">Отвязать</button>
+        </form>
+    {% endif %}
+</div>
+{% endblock %}

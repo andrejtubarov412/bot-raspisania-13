@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Надбавки сотрудников{% endblock %}
+{% block content %}
+<h1 style="font-size: 2rem; font-weight: 700;">🧑‍💼 Постоянные надбавки сотрудников</h1>
+<p class="text-muted">Здесь вы можете задать постоянные суммы, которые будут автоматически добавляться к зарплате за каждую неделю в соответствующие поля.</p>
+
+<div class="section">
+    <h2>Редактирование надбавок</h2>
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>Сотрудник</th>
+                    <th>{{ extra_labels[0] }}</th>
+                    <th>{{ extra_labels[1] }}</th>
+                    <th>{{ extra_labels[2] }}</th>
+                    <th>Действие</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for emp in employees %}
+                <tr>
+                    <td><strong>{{ emp[2] }}</strong></td>
+                    <form method="POST" action="{{ url_for('employee_extras') }}">
+                        <input type="hidden" name="employee_id" value="{{ emp[0] }}">
+                        <td><input type="number" name="val1" step="0.01" min="0" value="{{ emp[4] }}" style="width:100px;"></td>
+                        <td><input type="number" name="val2" step="0.01" min="0" value="{{ emp[5] }}" style="width:100px;"></td>
+                        <td><input type="number" name="val3" step="0.01" min="0" value="{{ emp[6] }}" style="width:100px;"></td>
+                        <td><button type="submit" class="btn btn-sm btn-primary">Сохранить</button></td>
+                    </form>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p class="text-muted">Суммы автоматически добавляются при расчёте зарплаты за неделю.</p>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Добавить сотрудника{% endblock %}
+{% block content %}
+<h1 style="font-size: 2rem; font-weight: 700;">➕ Добавить нового сотрудника</h1>
+<p class="text-muted">Заполните данные для создания учётной записи сотрудника.</p>
+
+<div class="section">
+    <form method="POST" action="{{ url_for('add_user') }}">
+        <div class="form-group">
+            <label for="username">Логин <span style="color:red;">*</span></label>
+            <input type="text" id="username" name="username" required placeholder="Придумайте логин">
+        </div>
+        <div class="form-group">
+            <label for="password">Пароль <span style="color:red;">*</span></label>
+            <input type="password" id="password" name="password" required placeholder="Придумайте пароль">
+        </div>
+        <div class="form-group">
+            <label for="full_name">Полное имя</label>
+            <input type="text" id="full_name" name="full_name" placeholder="Имя сотрудника (отображается в расписании)">
+        </div>
+        <div class="form-group">
+            <label for="role">Роль</label>
+            <select id="role" name="role">
+                <option value="user">Сотрудник</option>
+                <option value="admin">Администратор</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-success">➕ Добавить</button>
+        <a href="{{ url_for('admin') }}" class="btn btn-secondary">Отмена</a>
+    </form>
+</div>
+{% endblock %}
