@@ -34,4 +34,4 @@ DAILY_HOURS = {
 SECRET_KEY = 'your_secret_key_123456'
 
 # Telegram Bot Token (получить у @BotFather)
-TELEGRAM_BOT_TOKEN = '8818035476:AAE6re7O3ybIRI-kV6-rKqJBzAbXgeLudII'
+TELEGRAM_BOT_TOKEN = 'свой токен'
